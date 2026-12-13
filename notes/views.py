@@ -36,7 +36,7 @@ def note_list(request):
     query = request.GET.get("q", "")
 
     #Flaw 3: user input is put straight into SQL
-    sql = f"SELECT id, title FROM notes.note WHERE owner_id = {request.user.id} AND title LIKE '%{query}%'"
+    sql = f"SELECT id, title FROM notes_note WHERE owner_id = {request.user.id} AND title LIKE '%{query}%'"
     with connection.cursor() as cursor:
         cursor.execute(sql)
         notes = [{"id": row[0], "title": row[1]} for row in cursor.fetchall()]
