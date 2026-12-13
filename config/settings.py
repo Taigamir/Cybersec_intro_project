@@ -123,3 +123,12 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# FIX 5
+# LOGGING = {
+#     "version": 1,
+#     "disable_existing_loggers": False,
+#     "formatters": {"simple": {"format": "%(asctime)s %(levelname)s %(message)s"}},
+#     "handlers": {"file": {"class": "logging.FileHandler", "filename": BASE_DIR / "security.log", "formatter": "simple"}},
+#     "loggers": {"notes": {"handlers": ["file"], "level": "INFO"}},
+# }
