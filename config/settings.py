@@ -84,8 +84,18 @@ DATABASES = {
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
 
+# Flaw 4: any password is accepted
 AUTH_PASSWORD_VALIDATORS = []
+#Fix 4
+# AUTH_PASSWORD_VALIDATORS = [{"NAME": "django.contrib.auth.password_validation." + n} for n in
+#["UserAttributeSimilarityValidator", "MinimumLengthValidator", "CommonPasswordValidator", "NumericPasswordValidator"]]
 
+# Flaw 2: weak password hashing
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+#Fix 2
+#PASSWORD_HASHERS = [
+#     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+#     "django.contrib.auth.hashers.MD5PasswordHasher",]
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
