@@ -124,6 +124,10 @@ MAILERS = {
     },
 }
 
+LOGIN_URL = "login"
+LOGIN_REDIRECT_URL = "notes"
+LOGOUT_REDIRECT_URL = "login"
+
 # FIX 5
 # LOGGING = {
 #     "version": 1,
