@@ -91,11 +91,11 @@ AUTH_PASSWORD_VALIDATORS = []
 #["UserAttributeSimilarityValidator", "MinimumLengthValidator", "CommonPasswordValidator", "NumericPasswordValidator"]]
 
 # Flaw 2: weak password hashing
-#PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 #Fix 2
-PASSWORD_HASHERS = [
-     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
-     "django.contrib.auth.hashers.MD5PasswordHasher",]
+#PASSWORD_HASHERS = [
+#     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+#     "django.contrib.auth.hashers.MD5PasswordHasher",]
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
