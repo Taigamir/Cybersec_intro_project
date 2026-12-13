@@ -19,10 +19,10 @@
     <button>Search</button>
 </form>
 
-<u1>
+<ul>
     {% for note in notes %}
         <li><a href="{% url 'note' note.id %}">{{ note.title }}</a></li>
     {% empty %}
         <li>No notes found.</li>
     {% endfor %}
-</u1>
+</ul>

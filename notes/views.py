@@ -18,15 +18,14 @@ def register(request):
 
 class UserLogin(LoginView):
     template_name = "notes/login.html"
-        # FLAW 5: logins are not logged
-        # FIX 5 is partially here and partially at the bottom of congig/settings.py
-        # def form_valid(self, form):
-        #     logger.info("Login ok: user=%r ip=%s", form.get_user().username, self.request.META.get("REMOTE_ADDR"))
-        #     return super().form_valid(form)
-        #
-        # def form_invalid(self, form):
-        #     logger.warning("Login failed: user=%r ip=%s", self.request.POST.get("username"), self.request.META.get("REMOTE_ADDR"))
-        #     return super().form_invalid(form)
+    #FLAW 5: logins are not logged
+    #FIX 5 is partially here and partially at the bottom of config/settings.py
+    #def form_valid(self, form):
+    #    logger.info("Login ok: user=%r ip=%s", form.get_user().username, self.request.META.get("REMOTE_ADDR"))
+    #    return super().form_valid(form)
+    #def form_invalid(self, form):
+    #    logger.warning("Login failed: user=%r ip=%s", self.request.POST.get("username"), self.request.META.get("REMOTE_ADDR"))
+    #    return super().form_invalid(form)
 
 @login_required
 def note_list(request):
