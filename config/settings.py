@@ -87,15 +87,15 @@ DATABASES = {
 # Flaw 4: any password is accepted
 AUTH_PASSWORD_VALIDATORS = []
 #Fix 4
-# AUTH_PASSWORD_VALIDATORS = [{"NAME": "django.contrib.auth.password_validation." + n} for n in
+#AUTH_PASSWORD_VALIDATORS = [{"NAME": "django.contrib.auth.password_validation." + n} for n in
 #["UserAttributeSimilarityValidator", "MinimumLengthValidator", "CommonPasswordValidator", "NumericPasswordValidator"]]
 
 # Flaw 2: weak password hashing
-PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+#PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
 #Fix 2
-#PASSWORD_HASHERS = [
-#     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
-#     "django.contrib.auth.hashers.MD5PasswordHasher",]
+PASSWORD_HASHERS = [
+     "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+     "django.contrib.auth.hashers.MD5PasswordHasher",]
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.1/topics/i18n/
@@ -128,11 +128,11 @@ LOGIN_URL = "login"
 LOGIN_REDIRECT_URL = "notes"
 LOGOUT_REDIRECT_URL = "login"
 
-# FIX 5
-# LOGGING = {
-#     "version": 1,
-#     "disable_existing_loggers": False,
-#     "formatters": {"simple": {"format": "%(asctime)s %(levelname)s %(message)s"}},
-#     "handlers": {"file": {"class": "logging.FileHandler", "filename": BASE_DIR / "security.log", "formatter": "simple"}},
-#     "loggers": {"notes": {"handlers": ["file"], "level": "INFO"}},
-# }
+#FIX 5
+#LOGGING = {
+#    "version": 1,
+#    "disable_existing_loggers": False,
+#    "formatters": {"simple": {"format": "%(asctime)s %(levelname)s %(message)s"}},
+#    "handlers": {"file": {"class": "logging.FileHandler", "filename": BASE_DIR / "security.log", "formatter": "simple"}},
+#    "loggers": {"notes": {"handlers": ["file"], "level": "INFO"}},
+#}
