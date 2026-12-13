@@ -22,5 +22,6 @@ from notes import views
 urlpatterns = [
     path("register/", views.register, name="register"),
     path("login/", views.UserLogin.as_view(), name="login"),
-    path("logout/", LogoutView.as_view(), name="logout")
+    path("logout/", LogoutView.as_view(), name="logout"),
+    path("", views.note_list, name="notes"),
 ]

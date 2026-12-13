@@ -1,0 +1,28 @@
+<h1>Notes of {{ user.username }}</h1>
+
+<form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button>Log out</button>
+</form>
+
+<h2>New note</h2>
+<form method="post">
+    {% csrf_token %}
+    <p><input name="title" placeholder="Title" maxlength="100" required></p>
+    <p><textarea name="text" placeholder="Text" required></textarea></p>
+    <button>Save</button>
+</form>
+
+<h2>Search</h2>
+<form method="get">
+    <input name="q" value="{{ query }}">
+    <button>Search</button>
+</form>
+
+<u1>
+    {% for note in notes %}
+        <li>{{ note.title }}</li>
+    {% empty %}
+        <li>No notes found.</li>
+    {% endfor %}
+</u1>

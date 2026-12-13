@@ -18,3 +18,19 @@ def register(request):
 
 class UserLogin(LoginView):
     template_name = "notes/login.html"
+
+@login_required
+def note_list(request):
+    if request.method == "POST":
+        Note.objects.create(owner=request.user, title=request.POST["title"], text=request.POST["text"])
+        return redirect("notes")
+    query = request.GET.get("q", "")
+
+    #Flaw 3: user input is put straight into SQL
+    sql = f"SELECT id, title FROM notes.note WHERE owner_id = {request.user.id} AND title LIKE '%{query}%'"
+    with connection.cursor() as cursor:
+        cursor.execute(sql)
+        notes = [{"id": row[0], "title": row[1]} for row in cursor.fetchall()]
+    #Fix 3
+    #notes = Note.objects.filter(owner=request.user, title__icontains=query)
+    return render(request, "notes/notes.html", {"notes": notes, "query": query})
