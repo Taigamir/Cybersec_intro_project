@@ -34,3 +34,11 @@ def note_list(request):
     #Fix 3
     #notes = Note.objects.filter(owner=request.user, title__icontains=query)
     return render(request, "notes/notes.html", {"notes": notes, "query": query})
+
+@login_required
+def note_detail(request, note_id):
+    #Flaw 1: the owner is not checked
+    note = get_object_or_404(Note, pk=note_id)
+    #Fix 1
+    #note = get_object_or_404(Note, pk=note_id, owner=request.user)
+    return render(request, "notes/note.html", {"note": note})

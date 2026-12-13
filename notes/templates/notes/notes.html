@@ -21,7 +21,7 @@
 
 <u1>
     {% for note in notes %}
-        <li>{{ note.title }}</li>
+        <li><a href="{% url 'note' note.id %}">{{ note.title }}</a></li>
     {% empty %}
         <li>No notes found.</li>
     {% endfor %}
